@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaturalFood - Alimentos 100% Naturais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">NaturalFood</span>
+            </div>
+            
+            <nav class="main-nav">
+                <button class="nav-link" data-category="all">Início</button>
+                <button class="nav-link" data-category="Frutas">Frutas</button>
+                <button class="nav-link" data-category="Vegetais">Vegetais</button>
+                <button class="nav-link" data-category="Suplementos">Suplementos</button>
+                <button class="nav-link" data-category="Bebidas">Bebidas</button>
+                <button class="nav-link" data-category="Promoções">Promoções</button>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Buscar produtos..." class="search-input">
+                </div>
+                <button class="cart-button" id="cartButton">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Banner -->
+            <section class="banner">
+                <div class="container">
+                    <h1 class="banner-title">Alimentos 100% Naturais</h1>
+                    <p class="banner-subtitle">Qualidade e saúde direto da natureza para sua mesa</p>
+                </div>
+            </section>
+
+            <!-- Featured Products -->
+            <section class="products-section">
+                <div class="container">
+                    <h2 class="section-title">Produtos em Destaque</h2>
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be inserted here by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Category Page -->
+        <div id="categoryPage" class="page">
+            <section class="products-section">
+                <div class="container">
+                    <h2 class="section-title" id="categoryTitle">Produtos</h2>
+                    <div class="products-grid" id="categoryProductsGrid">
+                        <!-- Category products will be inserted here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="page">
+            <section class="cart-section">
+                <div class="container">
+                    <h2 class="section-title">Carrinho de Compras</h2>
+                    <div class="cart-content">
+                        <div id="cartItems" class="cart-items">
+                            <!-- Cart items will be inserted here -->
+                        </div>
+                        <div id="emptyCart" class="empty-cart" style="display: none;">
+                            <p>Seu carrinho está vazio</p>
+                            <button class="btn btn--primary" onclick="navigateTo('home')">Continuar Comprando</button>
+                        </div>
+                        <div id="cartSummary" class="cart-summary" style="display: none;">
+                            <div class="coupon-section">
+                                <label class="coupon-label">Se tem cupom, insira aqui</label>
+                                <div class="coupon-input-group">
+                                    <input type="text" id="couponInput" class="coupon-input" placeholder="Código">
+                                    <button class="coupon-button" id="applyCouponBtn">Aplicar</button>
+                                </div>
+                                <div id="couponMessage" class="coupon-message"></div>
+                            </div>
+                            <div class="cart-totals">
+                                <div class="total-row">
+                                    <span>Subtotal:</span>
+                                    <span id="cartSubtotal">R$ 0,00</span>
+                                </div>
+                                <div class="total-row discount-row" id="discountRow" style="display: none;">
+                                    <span>Desconto:</span>
+                                    <span id="cartDiscount">R$ 0,00</span>
+                                </div>
+                                <div class="total-row total-final">
+                                    <span>Total:</span>
+                                    <span id="cartTotal">R$ 0,00</span>
+                                </div>
+                            </div>
+                            <div class="cart-actions">
+                                <button class="btn btn--secondary" onclick="navigateTo('home')">Continuar Comprando</button>
+                                <button class="btn btn--primary" onclick="navigateTo('checkout')">Ir para Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Checkout Page -->
+        <div id="checkoutPage" class="page">
+            <section class="checkout-section">
+                <div class="container">
+                    <h2 class="section-title">Finalizar Pedido</h2>
+                    <div class="checkout-content">
+                        <div class="checkout-form">
+                            <h3 class="form-section-title">Informações de Contato</h3>
+                            <div class="form-group">
+                                <label class="form-label">Email de contato</label>
+                                <input type="email" id="checkoutEmail" class="form-control" placeholder="seu@email.com" required>
+                            </div>
+
+                            <h3 class="form-section-title">Endereço de Entrega</h3>
+                            <div class="form-group">
+                                <label class="form-label">Rua e complemento</label>
+                                <input type="text" id="checkoutAddress" class="form-control" placeholder="Rua, número, apto" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Número</label>
+                                <input type="text" id="checkoutNumber" class="form-control" placeholder="Número" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Cidade e Estado</label>
+                                <input type="text" id="checkoutCity" class="form-control" placeholder="Cidade - UF" required>
+                            </div>
+
+                            <h3 class="form-section-title">Pagamento</h3>
+                            <div class="form-group">
+                                <label class="form-label">Forma de pagamento</label>
+                                <select id="paymentMethod" class="form-control">
+                                    <option value="credit">Cartão de Crédito</option>
+                                    <option value="debit">Cartão de Débito</option>
+                                    <option value="pix">PIX</option>
+                                    <option value="boleto">Boleto</option>
+                                </select>
+                            </div>
+
+                            <button class="btn-checkout" id="finalizeBtn">Finalizar Pedido</button>
+                        </div>
+
+                        <div class="order-summary">
+                            <h3 class="summary-title">Resumo do Pedido</h3>
+                            <div id="checkoutItems" class="checkout-items">
+                                <!-- Checkout items will be inserted here -->
+                            </div>
+                            <div class="checkout-totals">
+                                <div class="total-row">
+                                    <span>Subtotal:</span>
+                                    <span id="checkoutSubtotal">R$ 0,00</span>
+                                </div>
+                                <div class="total-row discount-row" id="checkoutDiscountRow" style="display: none;">
+                                    <span>Desconto:</span>
+                                    <span id="checkoutDiscount">R$ 0,00</span>
+                                </div>
+                                <div class="total-row total-final">
+                                    <span>Total:</span>
+                                    <span id="checkoutTotal">R$ 0,00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Success Page -->
+        <div id="successPage" class="page">
+            <section class="success-section">
+                <div class="container">
+                    <div class="success-content">
+                        <div class="success-icon">✅</div>
+                        <h2 class="success-title">Pedido Realizado com Sucesso!</h2>
+                        <p class="success-message">Obrigado pela sua compra. Você receberá um email com os detalhes do pedido.</p>
+                        <button class="btn btn--primary" onclick="navigateTo('home')">Voltar para Início</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <div class="modal-body">
+                <div class="product-image-large" id="modalImage"></div>
+                <div class="product-details-full">
+                    <h2 id="modalName" class="product-name-large"></h2>
+                    <div class="product-rating" id="modalRating"></div>
+                    <p id="modalDescription" class="product-description"></p>
+                    <div class="product-price-large" id="modalPrice"></div>
+                    <div class="quantity-selector">
+                        <label>Quantidade:</label>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decreaseQty">-</button>
+                            <input type="number" id="modalQuantity" value="1" min="1" class="quantity-input">
+                            <button class="quantity-btn" id="increaseQty">+</button>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary btn--full-width" id="addToCartModal">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Sobre Nós</h4>
+                    <p>Alimentos naturais e saudáveis direto do produtor.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p>Email: contato@naturalfood.com.br</p>
+                    <p>Tel: (11) 9999-9999</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Horário</h4>
+                    <p>Segunda a Sexta: 8h - 18h</p>
+                    <p>Sábado: 8h - 14h</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 NaturalFood. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
